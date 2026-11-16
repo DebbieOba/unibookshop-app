@@ -7,12 +7,12 @@ import { getErrorMessage, isRetryableError } from "../lib/apiError";
 // SET TO true: Connects your local Expo Go app directly to the live production Render server.
 // SET TO false: Connects to your local machine's backend server (requires running local backend on port 3000).
 // (Useful if your Wi-Fi router/mobile hotspot has client isolation or firewall blocking local communication).
-const USE_PRODUCTION_BACKEND_IN_DEV = false;
+const USE_PRODUCTION_BACKEND_IN_DEV = true;
 
 const getBaseURL = () => {
   // Use the production Render server if not in development or if explicitly toggled on
   if (!__DEV__ || USE_PRODUCTION_BACKEND_IN_DEV) {
-    return "https://bookdeck-backend-hepr.onrender.com/api/v1";
+    return "https://curricula-backend-hepr.onrender.com/api/v1";
   }
 
   // Try multiple ways to resolve the local Metro packager IP address in development
@@ -71,7 +71,7 @@ const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = [500, 1500];
 
 // Give Render's free tier enough time to cold-start (can take 60-90s).
-const REQUEST_TIMEOUT_MS = __DEV__ ? 120_000 : 60_000;
+const REQUEST_TIMEOUT_MS = 120_000;
 
 export const api = axios.create({ baseURL, timeout: REQUEST_TIMEOUT_MS });
 

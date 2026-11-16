@@ -65,26 +65,39 @@ export class AuthService {
           'A bookstore with this name already exists',
         );
       }
+
+      const bookshop = await this.prisma.bookshop.create({
+        data: { name: dto.bookshopName.trim(), slug },
+      });
+      bookshopId = bookshop.id;
+      userRole = 'seller';
     }
 
     const passwordHash = await argon2.hash(dto.password);
-    
-    // Save registration payload temporarily in Redis instead of database
-    const payload = JSON.stringify({
-      email: normalizedEmail,
-      passwordHash,
-      bookshopId: dto.bookshopId,
-      bookshopName: dto.bookshopName,
-      role: dto.role,
-      firstName: dto.firstName,
-      lastName: dto.lastName,
-      fullName: dto.fullName,
-    });
-    
-    await this.redis.set(`pending-user:${normalizedEmail}`, payload, 'EX', 900); // 15 mins
 
-    // Return dummy values since the user is not yet created in the DB
-    return { id: 'pending', accountState: 'PENDING', isEmailVerified: false };
+    const fullName =
+      dto.firstName && dto.lastName
+        ? `${dto.firstName.trim()} ${dto.lastName.trim()}`
+        : dto.fullName?.trim() || dto.firstName?.trim() || normalizedEmail.split('@')[0];
+
+    // Create user directly in database
+    const user = await this.prisma.user.create({
+      data: {
+        email: normalizedEmail,
+        passwordHash,
+        bookshopId,
+        role: userRole as any,
+        accountState: 'APPROVED',
+        isEmailVerified: true,
+        profile: {
+          create: {
+            fullName,
+          },
+        },
+      },
+    });
+
+    return this.issueTokenPair(user.id, user.email, user.role);
   }
 
   async validateUser(identifier: string, password: string) {
@@ -130,11 +143,6 @@ export class AuthService {
     accountState: string;
     isEmailVerified: boolean;
   }) {
-    if (!user.isEmailVerified) {
-      throw new ForbiddenException(
-        'Please verify your email address before logging in. Check your inbox for the verification code.',
-      );
-    }
     return this.issueTokenPair(user.id, user.email, user.role);
   }
 

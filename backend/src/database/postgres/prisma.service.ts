@@ -45,6 +45,46 @@ export class PrismaService
         this.logger.debug(`[${e.duration}ms] ${e.query}`),
       );
     }
+
+    const extended = this.$extends({
+      query: {
+        $allModels: {
+          async $allOperations({ query, args }) {
+            const maxRetries = 2;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+              try {
+                return await query(args);
+              } catch (err: any) {
+                const isTransient =
+                  err?.code === 'P1001' ||
+                  err?.code === 'P2024' ||
+                  err?.message?.includes("Can't reach database server") ||
+                  err?.message?.includes('Connection closed') ||
+                  err?.message?.includes('socket hang up') ||
+                  err?.message?.includes('Timed out fetching a new connection');
+
+                if (isTransient && attempt < maxRetries) {
+                  await new Promise((resolve) =>
+                    setTimeout(resolve, 350 * (attempt + 1)),
+                  );
+                  continue;
+                }
+                throw err;
+              }
+            }
+          },
+        },
+      },
+    });
+
+    return new Proxy(this, {
+      get(target, prop, receiver) {
+        if (prop in (extended as any)) {
+          return (extended as any)[prop];
+        }
+        return Reflect.get(target, prop, receiver);
+      },
+    });
   }
 
   async onModuleInit() {
