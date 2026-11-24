@@ -15,7 +15,7 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   app.use(helmet());
-  app.setGlobalPrefix('api/v1', { exclude: ['health'] });
+  app.setGlobalPrefix('api/v1', { exclude: ['health', 'health/ready'] });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
