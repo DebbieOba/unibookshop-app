@@ -1,5 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { CustomerTabParamList } from "./types";
 import { useTheme } from "../hooks/useTheme";
 import { HomeScreen } from "../screens/customer/Home/HomeScreen";

@@ -20,7 +20,7 @@ export const authApi = {
     bookshopId?: string;
     bookshopName?: string;
     role?: string;
-  }) => api.post("/auth/register", payload),
+  }) => api.post<TokenPair>("/auth/register", payload),
 
   getBookshops: () =>
     api.get<Array<{ id: string; name: string; slug: string }>>(

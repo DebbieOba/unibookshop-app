@@ -50,7 +50,30 @@ export function useLogout() {
 }
 
 export function useRegister() {
-  return useMutation({ mutationFn: authApi.register });
+  const setAccessToken = useAuthStore((s) => s.setAccessToken);
+  const setSession = useAuthStore((s) => s.setSession);
+
+  return useMutation({
+    mutationFn: async (payload: {
+      email: string;
+      password: string;
+      firstName?: string;
+      lastName?: string;
+      fullName?: string;
+      bookshopId?: string;
+      bookshopName?: string;
+      role?: string;
+    }) => {
+      const { data: tokens } = await authApi.register(payload);
+      await secureStorage.setRefreshToken(tokens.refreshToken);
+
+      setAccessToken(tokens.accessToken);
+      const { data: user } = await authApi.me();
+      setSession(tokens.accessToken, user);
+      void registerPushToken();
+      return user;
+    },
+  });
 }
 
 export function useChangePassword() {

@@ -9,7 +9,7 @@ import {
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation } from "@tanstack/react-query";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { AuthStackParamList } from "../../../navigation/types";
 import { useTheme } from "../../../hooks/useTheme";
 import { useAuthStore } from "../../../store/authStore";

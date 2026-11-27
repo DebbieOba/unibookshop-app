@@ -24,7 +24,7 @@ import { EmptyState } from "../../../components/EmptyState";
 import { ErrorState } from "../../../components/ErrorState";
 import { Skeleton } from "../../../components/Skeleton";
 import { getBookPlaceholderCover } from "../../../components/BookCard";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useToast } from "../../../hooks/useToast";
 
 type Props = NativeStackScreenProps<CustomerStackParamList, "Cart">;

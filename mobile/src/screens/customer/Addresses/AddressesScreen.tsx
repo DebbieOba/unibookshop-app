@@ -22,7 +22,7 @@ import { IconButton } from "../../../components/IconButton";
 import { ConfirmSheet } from "../../../components/ConfirmSheet";
 import { EmptyState } from "../../../components/EmptyState";
 import { Skeleton } from "../../../components/Skeleton";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 type Props = NativeStackScreenProps<CustomerStackParamList, "Addresses">;
 

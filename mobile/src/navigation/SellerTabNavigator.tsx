@@ -1,5 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { SellerTabParamList } from "./types";
 import { useTheme } from "../hooks/useTheme";
 import { DashboardScreen } from "../screens/seller/Dashboard/DashboardScreen";

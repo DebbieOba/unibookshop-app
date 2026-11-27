@@ -33,7 +33,7 @@ import { StatusPill } from "../../../components/StatusPill";
 import { IconButton } from "../../../components/IconButton";
 import { Skeleton } from "../../../components/Skeleton";
 import { ErrorState } from "../../../components/ErrorState";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Card } from "../../../components/Card";
 
 type Props = NativeStackScreenProps<CustomerStackParamList, "BookDetails">;

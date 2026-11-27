@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, View, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -9,8 +9,6 @@ import { z } from "zod";
 import { AuthStackParamList } from "../../../navigation/types";
 import { useTheme } from "../../../hooks/useTheme";
 import { useRegister, useBookshops } from "../../../hooks/useAuth";
-import { authApi } from "../../../api/auth.api";
-import { useMutation } from "@tanstack/react-query";
 import { AppText } from "../../../components/AppText";
 import { Button } from "../../../components/Button";
 import { Input, InputTrailingIcon } from "../../../components/Input";
@@ -135,9 +133,6 @@ export function SignUpScreen({ navigation }: Props) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const register = useRegister();
-  const sendOtp = useMutation({
-    mutationFn: (email: string) => authApi.sendOtp(email, "verify-email"),
-  });
   const bookshopsQuery = useBookshops();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -168,7 +163,7 @@ export function SignUpScreen({ navigation }: Props) {
   const agreeToTerms = watch("agreeToTerms");
   const mode = watch("mode");
   const bookshopId = watch("bookshopId");
-  const isSubmitting = register.isPending || sendOtp.isPending;
+  const isSubmitting = register.isPending;
 
   const selectedBookshop = bookshopsQuery.data?.find(
     (b) => b.id === bookshopId,
@@ -186,12 +181,7 @@ export function SignUpScreen({ navigation }: Props) {
         bookshopId: values.bookshopId || undefined,
         bookshopName: values.bookshopName || undefined,
       });
-      // Registration succeeded (payload cached in Redis) — proceed to VerifyEmail
-      navigation.navigate("VerifyEmail", {
-        email: values.email,
-        purpose: "verify-email",
-        password: values.password, // used by VerifyEmailScreen to auto-login after verification
-      });
+      // User is now logged in via useRegister and RootNavigator will automatically transition.
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ||

@@ -11,7 +11,7 @@ import { Button } from "../../../components/Button";
 import { Input, InputTrailingIcon } from "../../../components/Input";
 import { Card } from "../../../components/Card";
 import { ConfirmSheet } from "../../../components/ConfirmSheet";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { usersApi } from "../../../api/users.api";
 import { useAuthStore } from "../../../store/authStore";
 

@@ -20,7 +20,7 @@ import { IconButton } from "../../../components/IconButton";
 import { EmptyState } from "../../../components/EmptyState";
 import { ErrorState } from "../../../components/ErrorState";
 import { Skeleton } from "../../../components/Skeleton";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<CustomerTabParamList, "Favourites">,

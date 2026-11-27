@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { DimensionValue, Pressable, View } from "react-native";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "../hooks/useTheme";
 import { cloudinaryUrl } from "../lib/cloudinary";
 import { Book } from "../types/catalogue";

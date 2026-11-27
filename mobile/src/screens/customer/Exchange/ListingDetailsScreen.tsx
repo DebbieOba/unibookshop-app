@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Linking, ScrollView, View } from "react-native";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { CustomerStackParamList } from "../../../navigation/types";
 import { useTheme } from "../../../hooks/useTheme";

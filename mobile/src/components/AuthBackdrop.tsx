@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { useTheme } from "../hooks/useTheme";
 
-const BG_SOURCE = require("../../assets/bg.png");
+const BG_SOURCE = require("../../assets/bg.jpg");
 const LOGO_SOURCE = require("../../assets/BOOKDECK.png");
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");

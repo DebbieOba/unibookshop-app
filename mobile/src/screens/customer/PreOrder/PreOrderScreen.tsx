@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FlatList, Modal, Pressable, TextInput, View } from "react-native";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CustomerStackParamList } from "../../../navigation/types";

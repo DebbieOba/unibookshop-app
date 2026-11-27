@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { FlatList, RefreshControl, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useInventory } from "../../../hooks/useDashboard";
 import { useBooks } from "../../../hooks/useBooks";
 import { useTheme } from "../../../hooks/useTheme";
