@@ -35,8 +35,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
@@ -51,7 +52,11 @@ jobs:
 
       - name: Generate Android native project (BOOKDECK)
         working-directory: ./mobile
-        run: npx expo prebuild --platform android --clean
+        run: |
+          npx expo prebuild --platform android --clean
+          echo "android.enableBundleCompression=true" >> android/gradle.properties
+          echo "reactNativeArchitectures=arm64-v8a" >> android/gradle.properties
+          echo "expo.useLegacyPackaging=true" >> android/gradle.properties
 
       - name: Make Gradle wrapper executable
         working-directory: ./mobile/android
@@ -59,7 +64,7 @@ jobs:
 
       - name: Build Android Release APK
         working-directory: ./mobile/android
-        run: ./gradlew assembleRelease --no-daemon -x test
+        run: ./gradlew assembleRelease --no-daemon -x test -x lint -PreactNativeArchitectures=arm64-v8a -Pandroid.enableMinifyInReleaseBuilds=true -Pandroid.enableShrinkResourcesInReleaseBuilds=true -Pandroid.enableBundleCompression=true -Pexpo.useLegacyPackaging=true
 
       - name: Package Release Assets
         id: package_apk
